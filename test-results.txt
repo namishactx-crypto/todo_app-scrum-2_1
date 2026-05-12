@@ -1,0 +1,73 @@
+Iteration 1
+============================================================
+
+(node:176697) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS ./app.test.js
+  generateId
+    ✓ returns a non-empty string (3 ms)
+    ✓ returns unique values on successive calls (1 ms)
+  createTask
+    ✓ trims title and sets defaults (1 ms)
+    ✓ stores description and dueDate when provided (1 ms)
+    ✓ generates a unique id and a valid ISO createdAt timestamp (1 ms)
+    ✓ trims description (1 ms)
+  filterTasks
+    ✓ "all" returns every task
+    ✓ "pending" returns only incomplete tasks (1 ms)
+    ✓ "completed" returns only completed tasks (1 ms)
+    ✓ does not mutate the original array (1 ms)
+  searchTasks
+    ✓ returns all tasks when query is empty (1 ms)
+    ✓ matches against title (case-insensitive)
+    ✓ matches against description (case-insensitive)
+    ✓ returns empty array when nothing matches
+    ✓ trims the query before matching
+  toggleTaskComplete
+    ✓ flips completed from false to true
+    ✓ flips completed from true to false (1 ms)
+    ✓ returns a new object without mutating the original
+    ✓ preserves all other fields
+  updateTask
+    ✓ merges updates into the task
+    ✓ does not mutate the original
+    ✓ preserves fields not included in updates
+  deleteTask
+    ✓ removes the task with the given id
+    ✓ returns unchanged array when id is not found (1 ms)
+    ✓ does not mutate the original array
+  sortTasks
+    ✓ places incomplete tasks before completed tasks
+    ✓ within the same completion status, newer tasks come first
+    ✓ does not mutate the original array (1 ms)
+  formatDate
+    ✓ returns empty string for falsy input
+    ✓ returns a non-empty string for a valid date-only string (16 ms)
+    ✓ returns a non-empty string for a full ISO timestamp
+  isDueDateOverdue
+    ✓ returns false for null/empty input
+    ✓ returns true for a clearly past date
+    ✓ returns false for a clearly future date
+  getStats
+    ✓ returns zeros for an empty list (1 ms)
+    ✓ counts total, completed, and pending correctly
+    ✓ all completed
+    ✓ none completed
+  escapeHtml
+    ✓ escapes & < > " and single quote (1 ms)
+    ✓ escapes a combined attack string
+    ✓ leaves plain text untouched (1 ms)
+    ✓ coerces non-string input via String()
+  localStorage helpers
+    ✓ saveTasks + loadTasks round-trips an array of tasks (1 ms)
+    ✓ loadTasks returns [] when nothing is stored
+    ✓ saveTheme + loadTheme round-trips theme value (1 ms)
+    ✓ loadTheme returns "light" when nothing is stored
+
+Test Suites: 1 passed, 1 total
+Tests:       46 passed, 46 total
+Snapshots:   0 total
+Time:        0.646 s, estimated 1 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+
